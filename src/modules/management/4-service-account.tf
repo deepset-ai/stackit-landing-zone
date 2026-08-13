@@ -11,6 +11,7 @@ resource "time_rotating" "automation" {
   rotation_days = 60
 }
 
+# ToDo: request provider support for ephemeral stackit_service_account_key resource, so that the key is not stored in state files
 resource "stackit_service_account_key" "automation" {
   project_id            = stackit_resourcemanager_project.this.project_id
   service_account_email = stackit_service_account.automation.email
@@ -28,11 +29,12 @@ resource "stackit_authorization_organization_role_assignment" "sa_owner" {
 }
 
 resource "vault_kv_secret_v2" "service_account_key_automation" {
-  mount               = stackit_secretsmanager_instance.this.instance_id
-  name                = "service_account_key_${replace(var.naming_pattern, "-", "_")}"
-  cas                 = 1
-  delete_all_versions = true
-  data_json           = stackit_service_account_key.automation.json
+  mount                = stackit_secretsmanager_instance.this.instance_id
+  name                 = "service_account_key_${replace(var.naming_pattern, "-", "_")}"
+  cas                  = 1
+  delete_all_versions  = true
+  data_json_wo         = stackit_service_account_key.automation.json
+  data_json_wo_version = time_rotating.automation.unix
 }
 
 ##############################
