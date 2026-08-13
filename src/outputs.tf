@@ -77,19 +77,19 @@ output "connectivity_vpn_connection_ids" {
   value       = try(module.connectivity[0].vpn_connection_ids, {})
 }
 
-output "platform_kubernetes_projects" {
-  description = "Map of platform Kubernetes projects and cluster metadata per key."
-  value = {
-    for k, v in module.platform_kubernetes : k => {
-      project_id                = v.project_id
-      project_name              = v.project_name
-      ske_cluster_name          = v.ske_cluster_name
-      ske_cluster_region        = v.ske_cluster_region
-      observability_instance_id = v.observability_instance_id
-      dns_extension_zones       = v.dns_extension_zones
-    }
-  }
-}
+# output "platform_kubernetes_projects" {
+#   description = "Map of platform Kubernetes projects and cluster metadata per key."
+#   value = {
+#     for k, v in module.platform_kubernetes : k => {
+#       project_id                = v.project_id
+#       project_name              = v.project_name
+#       ske_cluster_name          = v.ske_cluster_name
+#       ske_cluster_region        = v.ske_cluster_region
+#       observability_instance_id = v.observability_instance_id
+#       dns_extension_zones       = v.dns_extension_zones
+#     }
+#   }
+# }
 
 output "sandbox_projects" {
   description = "The created sandbox projects."
@@ -113,7 +113,7 @@ output "landing_zone_projects" {
   }
 }
 
-output "landing_zone_namespace_demo_samples" {
-  description = "Demo sample references for namespace services."
-  value       = nonsensitive(module.namespace_service_demo.samples)
-}
+# output "landing_zone_namespace_demo_samples" {
+#   description = "Demo sample references for namespace services."
+#   value       = nonsensitive(module.namespace_service_demo.samples)
+# }
