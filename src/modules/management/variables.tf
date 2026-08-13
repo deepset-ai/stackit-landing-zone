@@ -93,3 +93,9 @@ variable "audit_logs" {
     error_message = "audit_logs.retention_days must be between 1 and 365 when s3_object_lock is enabled, since that is the STACKIT object storage maximum."
   }
 }
+
+variable "enable_tfstate_bucket" {
+  type        = bool
+  description = "Whether to create a dedicated object storage bucket for Terraform state. Defaults to false."
+  default     = false
+}

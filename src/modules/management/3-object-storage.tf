@@ -8,6 +8,8 @@ resource "stackit_objectstorage_bucket" "default" {
 }
 
 resource "stackit_objectstorage_bucket" "tfstate" {
+  count = var.enable_tfstate_bucket ? 1 : 0
+
   name       = "${var.naming_pattern}-tfstate"
   project_id = stackit_resourcemanager_project.this.project_id
 
