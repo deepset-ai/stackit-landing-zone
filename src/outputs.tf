@@ -117,3 +117,27 @@ output "landing_zone_projects" {
 #   description = "Demo sample references for namespace services."
 #   value       = nonsensitive(module.namespace_service_demo.samples)
 # }
+
+output "secretsmanager_username" {
+  description = "The username of the default Secrets Manager user."
+  value       = module.management.secretsmanager_username
+}
+
+output "secretsmanager_password" {
+  description = "The password of the default Secrets Manager user."
+  value       = module.management.secretsmanager_password
+  sensitive   = true
+  ephemeral   = true
+}
+
+output "service_account_key" {
+  description = "The service account key in JSON format."
+  value       = module.management.service_account_key
+  sensitive   = true
+  ephemeral   = true
+}
+
+output "service_account_key_version" {
+  description = "The version of the service account key."
+  value       = module.management.service_account_key_version
+}

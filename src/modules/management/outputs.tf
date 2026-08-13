@@ -27,6 +27,19 @@ output "secretsmanager_password" {
   description = "The password of the default Secrets Manager user."
   value       = stackit_secretsmanager_user.default.password
   sensitive   = true
+  ephemeral   = true
+}
+
+output "service_account_key" {
+  description = "The service account key in JSON format."
+  value       = stackit_service_account_key.automation.json
+  sensitive   = true
+  ephemeral   = true
+}
+
+output "service_account_key_version" {
+  description = "The version of the service account key."
+  value       = time_rotating.automation.unix
 }
 
 output "bucket_name_tfstate" {
