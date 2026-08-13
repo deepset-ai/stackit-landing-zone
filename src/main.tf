@@ -57,18 +57,18 @@ module "connectivity" {
 ## FIREWALL POLICY ##
 #####################
 
-module "firewall_config" {
-  source = "./modules/firewall-config"
-  count  = local.firewall_config_enabled ? 1 : 0
+# module "firewall_config" {
+#   source = "./modules/firewall-config"
+#   count  = local.firewall_config_enabled ? 1 : 0
 
-  aliases       = var.firewall_config.aliases
-  routes        = var.firewall_config.routes
-  rules         = var.firewall_config.rules
-  outbound_nat  = var.firewall_config.outbound_nat
-  port_forwards = var.firewall_config.port_forwards
+#   aliases       = var.firewall_config.aliases
+#   routes        = var.firewall_config.routes
+#   rules         = var.firewall_config.rules
+#   outbound_nat  = var.firewall_config.outbound_nat
+#   port_forwards = var.firewall_config.port_forwards
 
-  depends_on = [terraform_data.firewall_api_bootstrap, module.connectivity]
-}
+#   depends_on = [terraform_data.firewall_api_bootstrap, module.connectivity]
+# }
 
 ############
 ## DEVOPS ##
