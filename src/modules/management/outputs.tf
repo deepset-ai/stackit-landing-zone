@@ -27,12 +27,26 @@ output "secretsmanager_password" {
   description = "The password of the default Secrets Manager user."
   value       = stackit_secretsmanager_user.default.password
   sensitive   = true
+  ephemeral   = true
+}
+
+output "service_account_key" {
+  description = "The service account key in JSON format."
+  value       = stackit_service_account_key.automation.json
+  sensitive   = true
+  ephemeral   = true
+}
+
+output "service_account_key_version" {
+  description = "The version of the service account key."
+  value       = time_rotating.automation.unix
 }
 
 output "bucket_name_tfstate" {
   description = "The name of the tfstate object storage bucket."
-  value       = stackit_objectstorage_bucket.tfstate.name
+  value       = try(stackit_objectstorage_bucket.tfstate[0].name, null)
 }
+
 output "secretsmanager_instance_id" {
   description = "The ID of the Secrets Manager instance, usable as the vault mount."
   value       = stackit_secretsmanager_instance.this.instance_id

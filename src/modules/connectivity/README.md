@@ -4,14 +4,14 @@
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.10 |
-| <a name="requirement_stackit"></a> [stackit](#requirement\_stackit) | 0.101.0 |
+| <a name="requirement_stackit"></a> [stackit](#requirement\_stackit) | 0.107.1 |
 | <a name="requirement_time"></a> [time](#requirement\_time) | ~> 0.14.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_stackit"></a> [stackit](#provider\_stackit) | 0.93.0 |
+| <a name="provider_stackit"></a> [stackit](#provider\_stackit) | 0.107.1 |
 | <a name="provider_time"></a> [time](#provider\_time) | ~> 0.14.0 |
 
 ## Modules
@@ -22,26 +22,26 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [stackit_authorization_project_role_assignment.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/authorization_project_role_assignment) | resource |
-| [stackit_dns_zone.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/dns_zone) | resource |
-| [stackit_image.firewall](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/image) | resource |
-| [stackit_network.lan](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/network) | resource |
-| [stackit_network.wan](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/network) | resource |
-| [stackit_network_area.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/network_area) | resource |
-| [stackit_network_area_region.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/network_area_region) | resource |
-| [stackit_network_interface.lan](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/network_interface) | resource |
-| [stackit_network_interface.wan](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/network_interface) | resource |
-| [stackit_public_ip.wan-ip](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/public_ip) | resource |
-| [stackit_resourcemanager_project.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/resourcemanager_project) | resource |
-| [stackit_routing_table.wan](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/routing_table) | resource |
-| [stackit_routing_table_route.wan](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/routing_table_route) | resource |
-| [stackit_server.firewall](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/server) | resource |
-| [stackit_volume.firewall](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/volume) | resource |
-| [stackit_vpn_connection.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/vpn_connection) | resource |
-| [stackit_vpn_gateway.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/resources/vpn_gateway) | resource |
+| [stackit_authorization_project_role_assignment.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/authorization_project_role_assignment) | resource |
+| [stackit_dns_zone.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/dns_zone) | resource |
+| [stackit_image.firewall](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/image) | resource |
+| [stackit_network.lan](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/network) | resource |
+| [stackit_network.wan](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/network) | resource |
+| [stackit_network_area.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/network_area) | resource |
+| [stackit_network_area_region.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/network_area_region) | resource |
+| [stackit_network_interface.lan](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/network_interface) | resource |
+| [stackit_network_interface.wan](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/network_interface) | resource |
+| [stackit_public_ip.wan-ip](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/public_ip) | resource |
+| [stackit_resourcemanager_project.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/resourcemanager_project) | resource |
+| [stackit_routing_table.wan](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/routing_table) | resource |
+| [stackit_routing_table_route.wan](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/routing_table_route) | resource |
+| [stackit_server.firewall](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/server) | resource |
+| [stackit_volume.firewall](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/volume) | resource |
+| [stackit_vpn_connection.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/vpn_connection) | resource |
+| [stackit_vpn_gateway.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/vpn_gateway) | resource |
 | [time_sleep.wait_before_network_area_region_destroy](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/sleep) | resource |
 | [time_sleep.wait_for_network_area](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/sleep) | resource |
-| [stackit_vpn_gateway_status.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.101.0/docs/data-sources/vpn_gateway_status) | data source |
+| [stackit_vpn_gateway_status.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/data-sources/vpn_gateway_status) | data source |
 
 ## Inputs
 

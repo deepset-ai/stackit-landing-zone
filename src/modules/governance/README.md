@@ -4,14 +4,14 @@
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.10 |
-| <a name="requirement_stackit"></a> [stackit](#requirement\_stackit) | >=0.93.0 |
-| <a name="requirement_time"></a> [time](#requirement\_time) | >= 0.13.0 |
+| <a name="requirement_stackit"></a> [stackit](#requirement\_stackit) | 0.107.1 |
+| <a name="requirement_time"></a> [time](#requirement\_time) | ~> 0.14.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_stackit"></a> [stackit](#provider\_stackit) | 0.93.0 |
+| <a name="provider_stackit"></a> [stackit](#provider\_stackit) | 0.107.1 |
 
 ## Modules
 
@@ -21,12 +21,12 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [stackit_authorization_folder_role_assignment.owners](https://registry.terraform.io/providers/stackitcloud/stackit/latest/docs/resources/authorization_folder_role_assignment) | resource |
-| [stackit_authorization_folder_role_assignment.readers](https://registry.terraform.io/providers/stackitcloud/stackit/latest/docs/resources/authorization_folder_role_assignment) | resource |
-| [stackit_authorization_organization_role_assignment.auditor](https://registry.terraform.io/providers/stackitcloud/stackit/latest/docs/resources/authorization_organization_role_assignment) | resource |
-| [stackit_authorization_organization_role_assignment.owner](https://registry.terraform.io/providers/stackitcloud/stackit/latest/docs/resources/authorization_organization_role_assignment) | resource |
-| [stackit_authorization_project_custom_role.this](https://registry.terraform.io/providers/stackitcloud/stackit/latest/docs/resources/authorization_project_custom_role) | resource |
-| [stackit_resourcemanager_folder.this](https://registry.terraform.io/providers/stackitcloud/stackit/latest/docs/resources/resourcemanager_folder) | resource |
+| [stackit_authorization_folder_role_assignment.owners](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/authorization_folder_role_assignment) | resource |
+| [stackit_authorization_folder_role_assignment.readers](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/authorization_folder_role_assignment) | resource |
+| [stackit_authorization_organization_role_assignment.auditor](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/authorization_organization_role_assignment) | resource |
+| [stackit_authorization_organization_role_assignment.owner](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/authorization_organization_role_assignment) | resource |
+| [stackit_authorization_project_custom_role.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/authorization_project_custom_role) | resource |
+| [stackit_resourcemanager_folder.this](https://registry.terraform.io/providers/stackitcloud/stackit/0.107.1/docs/resources/resourcemanager_folder) | resource |
 
 ## Inputs
 

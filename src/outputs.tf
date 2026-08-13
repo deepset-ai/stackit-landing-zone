@@ -67,29 +67,29 @@ output "connectivity_vpn_internal_next_hop_ips" {
   value       = try(module.connectivity[0].vpn_internal_next_hop_ips, {})
 }
 
-output "firewall_admin_url" {
-  description = "Where to reach the OPNsense web GUI. Only reachable from inside the network area once the policy blocks the WAN."
-  value       = try(var.connectivity.firewall, null) != null ? local.firewall_endpoint : null
-}
+# output "firewall_admin_url" {
+#   description = "Where to reach the OPNsense web GUI. Only reachable from inside the network area once the policy blocks the WAN."
+#   value       = try(var.connectivity.firewall, null) != null ? local.firewall_endpoint : null
+# }
 
 output "connectivity_vpn_connection_ids" {
   description = "Map of hub VPN connection keys to their connection IDs."
   value       = try(module.connectivity[0].vpn_connection_ids, {})
 }
 
-output "platform_kubernetes_projects" {
-  description = "Map of platform Kubernetes projects and cluster metadata per key."
-  value = {
-    for k, v in module.platform_kubernetes : k => {
-      project_id                = v.project_id
-      project_name              = v.project_name
-      ske_cluster_name          = v.ske_cluster_name
-      ske_cluster_region        = v.ske_cluster_region
-      observability_instance_id = v.observability_instance_id
-      dns_extension_zones       = v.dns_extension_zones
-    }
-  }
-}
+# output "platform_kubernetes_projects" {
+#   description = "Map of platform Kubernetes projects and cluster metadata per key."
+#   value = {
+#     for k, v in module.platform_kubernetes : k => {
+#       project_id                = v.project_id
+#       project_name              = v.project_name
+#       ske_cluster_name          = v.ske_cluster_name
+#       ske_cluster_region        = v.ske_cluster_region
+#       observability_instance_id = v.observability_instance_id
+#       dns_extension_zones       = v.dns_extension_zones
+#     }
+#   }
+# }
 
 output "sandbox_projects" {
   description = "The created sandbox projects."
@@ -113,7 +113,31 @@ output "landing_zone_projects" {
   }
 }
 
-output "landing_zone_namespace_demo_samples" {
-  description = "Demo sample references for namespace services."
-  value       = nonsensitive(module.namespace_service_demo.samples)
+# output "landing_zone_namespace_demo_samples" {
+#   description = "Demo sample references for namespace services."
+#   value       = nonsensitive(module.namespace_service_demo.samples)
+# }
+
+output "secretsmanager_username" {
+  description = "The username of the default Secrets Manager user."
+  value       = module.management.secretsmanager_username
+}
+
+output "secretsmanager_password" {
+  description = "The password of the default Secrets Manager user."
+  value       = module.management.secretsmanager_password
+  sensitive   = true
+  ephemeral   = true
+}
+
+output "service_account_key" {
+  description = "The service account key in JSON format."
+  value       = module.management.service_account_key
+  sensitive   = true
+  ephemeral   = true
+}
+
+output "service_account_key_version" {
+  description = "The version of the service account key."
+  value       = module.management.service_account_key_version
 }

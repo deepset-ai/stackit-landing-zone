@@ -57,18 +57,18 @@ module "connectivity" {
 ## FIREWALL POLICY ##
 #####################
 
-module "firewall_config" {
-  source = "./modules/firewall-config"
-  count  = local.firewall_config_enabled ? 1 : 0
+# module "firewall_config" {
+#   source = "./modules/firewall-config"
+#   count  = local.firewall_config_enabled ? 1 : 0
 
-  aliases       = var.firewall_config.aliases
-  routes        = var.firewall_config.routes
-  rules         = var.firewall_config.rules
-  outbound_nat  = var.firewall_config.outbound_nat
-  port_forwards = var.firewall_config.port_forwards
+#   aliases       = var.firewall_config.aliases
+#   routes        = var.firewall_config.routes
+#   rules         = var.firewall_config.rules
+#   outbound_nat  = var.firewall_config.outbound_nat
+#   port_forwards = var.firewall_config.port_forwards
 
-  depends_on = [terraform_data.firewall_api_bootstrap, module.connectivity]
-}
+#   depends_on = [terraform_data.firewall_api_bootstrap, module.connectivity]
+# }
 
 ############
 ## DEVOPS ##
@@ -91,35 +91,35 @@ module "devops" {
 ## PLATFORM KUBERNETES ##
 #########################
 
-module "platform_kubernetes" {
-  source   = "./modules/platform-kubernetes"
-  for_each = var.platform_kubernetes
+# module "platform_kubernetes" {
+#   source   = "./modules/platform-kubernetes"
+#   for_each = var.platform_kubernetes
 
-  owner_email         = var.owner_email
-  organization_id     = var.organization_id
-  naming_pattern      = "${var.company_code}-pltfm-k8s-${each.value.region}"
-  parent_container_id = module.governance.folder_container_ids["platform"]
-  labels              = var.labels
-  region              = each.value.region
-  role_assignments    = each.value.role_assignments
-  cluster             = each.value.cluster
-  observability       = each.value.observability
-  encrypted_volumes   = each.value.encrypted_volumes
-  debug_bastion       = each.value.debug_bastion
+#   owner_email         = var.owner_email
+#   organization_id     = var.organization_id
+#   naming_pattern      = "${var.company_code}-pltfm-k8s-${each.value.region}"
+#   parent_container_id = module.governance.folder_container_ids["platform"]
+#   labels              = var.labels
+#   region              = each.value.region
+#   role_assignments    = each.value.role_assignments
+#   cluster             = each.value.cluster
+#   observability       = each.value.observability
+#   encrypted_volumes   = each.value.encrypted_volumes
+#   debug_bastion       = each.value.debug_bastion
 
-  network = {
-    sna_enabled               = each.value.network.sna_enabled
-    sna_network_area_id       = each.value.network.sna_network_area_id != null ? each.value.network.sna_network_area_id : try(module.connectivity[0].network_area_id, null)
-    firewall_next_hop_ip      = try(module.connectivity[0].firewall_next_hop_ip, null)
-    sna_network_prefix_length = each.value.network.sna_network_prefix_length
-  }
+#   network = {
+#     sna_enabled               = each.value.network.sna_enabled
+#     sna_network_area_id       = each.value.network.sna_network_area_id != null ? each.value.network.sna_network_area_id : try(module.connectivity[0].network_area_id, null)
+#     firewall_next_hop_ip      = try(module.connectivity[0].firewall_next_hop_ip, null)
+#     sna_network_prefix_length = each.value.network.sna_network_prefix_length
+#   }
 
-  dns = {
-    enabled      = each.value.dns.enabled
-    create_zones = each.value.dns.create_zones
-    zones        = length(each.value.dns.zones) > 0 ? each.value.dns.zones : compact(distinct([for lz in values(module.landing_zone) : try(lz.dns_zone_dns_name, null)]))
-  }
-}
+#   dns = {
+#     enabled      = each.value.dns.enabled
+#     create_zones = each.value.dns.create_zones
+#     zones        = length(each.value.dns.zones) > 0 ? each.value.dns.zones : compact(distinct([for lz in values(module.landing_zone) : try(lz.dns_zone_dns_name, null)]))
+#   }
+# }
 
 ###############
 ## SANDBOXES ##
@@ -152,8 +152,8 @@ module "landing_zone" {
   labels                = var.labels
   role_assignments      = each.value.role_assignments
   network_prefix_length = each.value.network_prefix_length
-  ipv4_nameservers     = try(module.connectivity[0].network_area_nameservers, null)
-  custom_roles         = each.value.custom_roles
-  observability        = each.value.observability
-  firewall_next_hop_ip = var.connectivity != null && var.connectivity.firewall != null ? module.connectivity[0].firewall_next_hop_ip : null # if firewall is enabled, pass the next hop IP to the landing zones for route configuration
+  ipv4_nameservers      = try(module.connectivity[0].network_area_nameservers, null)
+  custom_roles          = each.value.custom_roles
+  observability         = each.value.observability
+  firewall_next_hop_ip  = var.connectivity != null && var.connectivity.firewall != null ? module.connectivity[0].firewall_next_hop_ip : null # if firewall is enabled, pass the next hop IP to the landing zones for route configuration
 }
