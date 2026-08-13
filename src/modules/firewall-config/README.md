@@ -169,14 +169,14 @@ escape hatch for that specific object.
 ## Requirements
 
 | Name | Version |
-| ---- | ------- |
+|------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.10 |
 | <a name="requirement_opnsense"></a> [opnsense](#requirement\_opnsense) | 0.24.0 |
 
 ## Providers
 
 | Name | Version |
-| ---- | ------- |
+|------|---------|
 | <a name="provider_opnsense"></a> [opnsense](#provider\_opnsense) | 0.24.0 |
 
 ## Modules
@@ -186,7 +186,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-| ---- | ---- |
+|------|------|
 | [opnsense_firewall_alias.this](https://registry.terraform.io/providers/browningluke/opnsense/0.24.0/docs/resources/firewall_alias) | resource |
 | [opnsense_firewall_category.this](https://registry.terraform.io/providers/browningluke/opnsense/0.24.0/docs/resources/firewall_category) | resource |
 | [opnsense_firewall_filter.this](https://registry.terraform.io/providers/browningluke/opnsense/0.24.0/docs/resources/firewall_filter) | resource |
@@ -197,7 +197,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-| ---- | ----------- | ---- | ------- | :------: |
+|------|-------------|------|---------|:--------:|
 | <a name="input_aliases"></a> [aliases](#input\_aliases) | Firewall aliases keyed by alias name. Reference an alias from a rule, route or NAT entry by using its key wherever a network is expected. type = "host" also accepts FQDNs, which the appliance re-resolves periodically. | <pre>map(object({<br/>    type        = optional(string, "network")<br/>    enabled     = optional(bool, true)<br/>    description = optional(string, null)<br/>    content     = optional(list(string), [])<br/>    update_freq = optional(number, null)<br/>    stats       = optional(bool, false)<br/>  }))</pre> | `{}` | no |
 | <a name="input_category_name"></a> [category\_name](#input\_category\_name) | OPNsense category every object created by this module is tagged with, so managed objects are recognisable in the GUI. | `string` | `"landing-zone"` | no |
 | <a name="input_outbound_nat"></a> [outbound\_nat](#input\_outbound\_nat) | Additional outbound NAT rules keyed by name. target\_ip accepts an address, an alias, or <int>ip such as wanip. | <pre>map(object({<br/>    sequence        = optional(number, 200)<br/>    enabled         = optional(bool, true)<br/>    interface       = optional(string, "wan")<br/>    protocol        = optional(string, "any")<br/>    ip_protocol     = optional(string, "inet")<br/>    source_net      = optional(string, "any")<br/>    destination_net = optional(string, "any")<br/>    target_ip       = optional(string, "wanip")<br/>    disable_nat     = optional(bool, false)<br/>    log             = optional(bool, false)<br/>    description     = optional(string, null)<br/>  }))</pre> | `{}` | no |
@@ -208,7 +208,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-| ---- | ----------- |
+|------|-------------|
 | <a name="output_category"></a> [category](#output\_category) | Name and UUID of the category every object created by this module is tagged with. Filtering on the name in the OPNsense GUI shows exactly what OpenTofu manages and nothing else. |
 | <a name="output_managed_objects"></a> [managed\_objects](#output\_managed\_objects) | Names of the objects this module holds on the appliance, by kind. Read from the resources rather than the inputs, so it reflects what was actually pushed. |
 | <a name="output_rule_evaluation_order"></a> [rule\_evaluation\_order](#output\_rule\_evaluation\_order) | Filter rules in the order the appliance evaluates them. Every rule defaults to quick, so the first match decides and this is the list to read when a rule does not behave as expected. Derived from the inputs, so it is reviewable in a plan before anything is pushed. |
